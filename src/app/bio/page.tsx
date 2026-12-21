@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getBio, urlFor } from "../lib/sanity";
+import { siteMetadata } from "../lib/metadata";
 import {
   BioLayout,
   BioImageWrap,
@@ -12,6 +13,8 @@ import {
 
 const BIO_PAGE_TITLE = "Sobre";
 const BIO_IMAGE_ALT = "Erika Amelia - foto de perfil";
+
+export const metadata = siteMetadata.bio;
 
 export default async function BioPage() {
   const bio = await getBio();

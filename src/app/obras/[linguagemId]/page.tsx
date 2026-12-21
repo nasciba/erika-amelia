@@ -12,6 +12,8 @@ import {
   ObraBreadcrumbSep,
 } from "../../_components/styled/ObraStyles";
 
+export { generateLanguageMetadata as generateMetadata } from "../../lib/metadata";
+
 interface PageProps {
   params: Promise<{ linguagemId: string }>;
 }

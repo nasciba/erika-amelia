@@ -1,6 +1,9 @@
 import { ContactForm } from "../_components/ContactForm";
 import { EmailIcon, InstagramIcon } from "../_components/icons/ContactIcons";
 import { ContactBlock, ContactBlockItem, ContactLink } from "../_components/styled/ContactStyles";
+import { siteMetadata } from "../lib/metadata";
+
+export const metadata = siteMetadata.contato;
 
 const EMAIL = "erika.amelia@hotmail.com";
 const INSTAGRAM = "@cameliacomvaidade";

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { Crimson_Pro, Work_Sans } from "next/font/google";
 
 import StyledComponentsRegistry from "./lib/registry";
+import { siteMetadata } from "./lib/metadata";
 import { MainContainer } from "./_components/styled/LayoutStyles";
 import Nav from "./_components/Nav";
-import { siteUrl } from "./lib/site";
 import "./globals.css";
 
 const display = Crimson_Pro({
@@ -20,45 +20,7 @@ const body = Work_Sans({
   weight: ["300", "400", "500"],
 });
 
-export const metadata: Metadata = {
-  title: "Érika Amélia",
-  description:
-    "Site oficial de Érika Amélia, artista visual. Conheça suas obras, biografia e portfólio.",
-  metadataBase: siteUrl,
-  keywords: [
-    "Érika Amélia",
-    "Erika Amelia",
-    "artista visual",
-    "arte",
-    "obras",
-    "guignard",
-    "escola guignard",
-    "uemg",
-    "escultura",
-    "feminismo e arte",
-    "arte contemporânea",
-    "arte brasileira",
-    "artista brasileira",
-  ],
-  authors: [{ name: "Érika Amélia" }],
-  creator: "Érika Amélia",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    locale: "pt_BR",
-    url: "/",
-    title: "Érika Amélia",
-    description:
-      "Site oficial de Érika Amélia, artista visual. Conheça suas obras, biografia e portfólio.",
-    siteName: "Érika Amélia",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = siteMetadata.root;
 
 export const dynamic = "force-dynamic";
 

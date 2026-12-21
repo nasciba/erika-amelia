@@ -1,11 +1,14 @@
 import Image from "next/image";
 import { getLinguagens, urlFor } from "../lib/sanity";
+import { siteMetadata } from "../lib/metadata";
 import {
   ObrasGrid,
   ObraCardLink,
   ObraCardImageWrap,
   ObraCardTitle,
 } from "../_components/styled/ObraStyles";
+
+export const metadata = siteMetadata.obras;
 
 export default async function ObrasPage() {
   const linguagens = await getLinguagens();

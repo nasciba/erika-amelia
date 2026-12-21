@@ -1,11 +1,13 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { ImageDetailKeyboardNav } from "../../../../_components/ImageDetailKeyboardNav";
 import {
   getLinguagemById,
   getMediaUrl,
   type ObraImagem,
 } from "../../../../lib/sanity";
+import { createArtworkImageMetadata } from "../../../../lib/metadata";
 import {
   ImageDetailWrap,
   ImageDetailViewer,
@@ -27,6 +29,36 @@ interface PageProps {
     obraIndex: string;
     imageIndex: string;
   }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { linguagemId, obraIndex, imageIndex } = await params;
+  const linguagem = await getLinguagemById(decodeURIComponent(linguagemId));
+  const obraIdx = Number.parseInt(obraIndex, 10);
+  const imgIdx = Number.parseInt(imageIndex, 10);
+  const obra = linguagem?.obras?.[obraIdx];
+  const img = obra?.imagens?.[imgIdx];
+
+  if (
+    !linguagem ||
+    !obra ||
+    !img ||
+    Number.isNaN(obraIdx) ||
+    Number.isNaN(imgIdx) ||
+    obraIdx < 0 ||
+    imgIdx < 0
+  ) {
+    notFound();
+  }
+
+  return createArtworkImageMetadata(
+    linguagem,
+    obra,
+    img,
+    `/obras/${encodeURIComponent(linguagemId)}/${obraIdx}/${imgIdx}`,
+  );
 }
 
 export default async function ImageDetailPage({ params }: PageProps) {

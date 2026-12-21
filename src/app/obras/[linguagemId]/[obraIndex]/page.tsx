@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import {
   getLinguagemById,
   getVideoEmbedUrl,
@@ -8,6 +9,7 @@ import {
   type Obra,
   type ObraImagem,
 } from "../../../lib/sanity";
+import { createArtworkMetadata } from "../../../lib/metadata";
 import {
   ObraDetailWrap,
   ObraBreadcrumb,
@@ -22,6 +24,32 @@ import {
 
 interface PageProps {
   params: Promise<{ linguagemId: string; obraIndex: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { linguagemId, obraIndex } = await params;
+  const linguagem = await getLinguagemById(decodeURIComponent(linguagemId));
+  const index = Number.parseInt(obraIndex, 10);
+  const obra = linguagem?.obras?.[index];
+
+  if (
+    !linguagem ||
+    !obra ||
+    Number.isNaN(index) ||
+    index < 0 ||
+    index >= (linguagem.obras?.length ?? 0)
+  ) {
+    notFound();
+  }
+
+  return createArtworkMetadata(
+    linguagem,
+    obra,
+    index,
+    `/obras/${encodeURIComponent(linguagemId)}/${index}`,
+  );
 }
 
 export default async function ObraDetailPage({ params }: PageProps) {
