@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ImageDetailKeyboardNav } from "../../../../_components/ImageDetailKeyboardNav";
 import {
   getLinguagemById,
-  urlFor,
+  getMediaUrl,
   type ObraImagem,
 } from "../../../../lib/sanity";
 import {
@@ -54,8 +54,7 @@ export default async function ImageDetailPage({ params }: PageProps) {
   if (imgIdx < 0 || imgIdx >= imagens.length) notFound();
 
   const img: ObraImagem = imagens[imgIdx];
-  const imageUrl =
-    img.imagem?.asset && urlFor(img.imagem).width(2400).quality(95).url();
+  const imageUrl = getMediaUrl(img);
 
   const metaParts = [img.titulo, img.tecnica, img.dimensoes, img.ano].filter(
     Boolean,

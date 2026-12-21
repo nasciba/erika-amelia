@@ -96,6 +96,33 @@ export const ObraBreadcrumbSep = styled.span`
   opacity: 0.7;
 `;
 
+export const VideoWrap = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+`;
+
+export const VideoIframe = styled.iframe`
+  width: 80%;
+  max-width: 60%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  display: block;
+  @media (max-width: 1200px) {
+    width: 100%;
+    max-width: 100%;
+  }
+  @media (min-width: 1201px) {
+    width: 90%;
+    max-width: 100%;
+    max-height: 60%;
+  }
+  @media (min-width: 1596px) {
+    width: 80%;
+    max-width: 90%;
+  }
+`;
+
 export const ObraDetailTitle = styled.h1`
   font-family: var(--font-display), serif;
   font-size: 1.875rem;
@@ -114,7 +141,6 @@ export const ObraDetailDescription = styled.div`
   margin-bottom: 2rem;
   max-width: 42rem;
 `;
-
 
 export const ImageDetailWrap = styled.div`
   margin-left: auto;
@@ -158,7 +184,6 @@ export const ImageDetailImageWrap = styled.div`
   background: var(--background);
 `;
 
-
 export const ImageDetailNavLink = styled(Link)`
   pointer-events: auto;
   display: flex;
@@ -170,7 +195,9 @@ export const ImageDetailNavLink = styled(Link)`
   background: color-mix(in srgb, var(--foreground) 12%, transparent);
   color: var(--foreground);
   text-decoration: none;
-  transition: background 0.15s ease, opacity 0.15s ease;
+  transition:
+    background 0.15s ease,
+    opacity 0.15s ease;
   &:hover {
     background: color-mix(in srgb, var(--foreground) 20%, transparent);
   }
